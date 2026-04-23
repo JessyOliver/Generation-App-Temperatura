@@ -1,0 +1,13 @@
+import React from 'react';
+import './Loading.css';
+
+function Loading() {
+  return (
+    <div className="loading">
+      <div className="spinner"></div>
+      <p>Carregando dados meteorológicos...</p>
+    </div>
+  );
+}
+
+export default Loading;

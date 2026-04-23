@@ -1,0 +1,397 @@
+.detailed-metrics {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 25px;
+  margin-top: 25px;
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.metrics-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 20px 0;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============ GRID DE MÉTRICAS ============ */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.metric-card {
+  background: white;
+  backdrop-filter: blur(5px);
+  border-radius: 15px;
+  padding: 18px;
+  border: 1px solid rgba(200, 200, 200, 0.3);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border-color: rgba(102, 126, 234, 0.5);
+}
+
+.metric-card:hover::before {
+  opacity: 1;
+}
+
+/* Cores específicas para cada tipo de card */
+.metric-card.thermal {
+  border-left: 4px solid #ff6b6b;
+}
+
+.metric-card.thermal .metric-header {
+  color: #ff6b6b;
+}
+
+.metric-card.pressure {
+  border-left: 4px solid #4ecdc4;
+}
+
+.metric-card.pressure .metric-header {
+  color: #4ecdc4;
+}
+
+.metric-card.humidity {
+  border-left: 4px solid #45b7d1;
+}
+
+.metric-card.humidity .metric-header {
+  color: #45b7d1;
+}
+
+.metric-card.wind {
+  border-left: 4px solid #96ceb4;
+}
+
+.metric-card.wind .metric-header {
+  color: #96ceb4;
+}
+
+.metric-card.uv {
+  border-left: 4px solid #ffd93d;
+}
+
+.metric-card.uv .metric-header {
+  color: #ffd93d;
+}
+
+.metric-card.uv.baixo {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dbeafe 100%);
+}
+
+.metric-card.uv.moderado {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde047 100%);
+}
+
+.metric-card.uv.alto {
+  background: linear-gradient(135deg, #fed7aa 0%, #fb923c 100%);
+}
+
+.metric-card.uv.muito-alto {
+  background: linear-gradient(135deg, #fecaca 0%, #ef4444 100%);
+}
+
+.metric-card.uv.extremo {
+  background: linear-gradient(135deg, #e9d5ff 0%, #a855f7 100%);
+}
+
+.metric-card.visibility {
+  border-left: 4px solid #a78bfa;
+}
+
+.metric-card.visibility .metric-header {
+  color: #a78bfa;
+}
+
+/* ============ ESTRUTURA DO CARD ============ */
+.metric-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #667eea;
+}
+
+.metric-icon {
+  font-size: 1.5rem;
+  display: inline-block;
+}
+
+.metric-label {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #666;
+}
+
+.metric-value {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 10px 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.metric-detail {
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.metric-description,
+.metric-trend {
+  font-size: 0.8rem;
+  color: #999;
+  font-style: italic;
+  padding-top: 8px;
+  border-top: 1px solid rgba(200, 200, 200, 0.3);
+}
+
+.metric-trend {
+  color: #667eea;
+  font-weight: 600;
+}
+
+/* ============ RECOMENDAÇÕES ============ */
+.recommendations-section {
+  background: white;
+  backdrop-filter: blur(5px);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(200, 200, 200, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.recommendations-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 15px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.recommendations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recommendation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  background: #f5f5f5;
+  border-radius: 10px;
+  border-left: 4px solid #667eea;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.recommendation:hover {
+  background: #efefef;
+  transform: translateX(5px);
+}
+
+.recommendation-high {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  border-left-color: #dc2626;
+}
+
+.recommendation-medium {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde047 100%);
+  border-left-color: #d97706;
+}
+
+.recommendation-low {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  border-left-color: #0284c7;
+}
+
+.rec-emoji {
+  font-size: 1.3rem;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.rec-text {
+  color: #333;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ============ RESUMO ============ */
+.metrics-summary {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+  border-radius: 15px;
+  padding: 20px;
+  border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.summary-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 15px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid rgba(200, 200, 200, 0.3);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.summary-item:hover {
+  background: linear-gradient(135deg, #f0f4ff, #f5e6ff);
+}
+
+.summary-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.summary-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============ RESPONSIVIDADE ============ */
+@media (max-width: 768px) {
+  .detailed-metrics {
+    padding: 15px;
+    margin-top: 15px;
+  }
+
+  .metrics-title {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .metric-card {
+    padding: 15px;
+  }
+
+  .metric-value {
+    font-size: 1.8rem;
+  }
+
+  .recommendations-section,
+  .metrics-summary {
+    padding: 15px;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recommendation {
+    font-size: 0.85rem;
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .detailed-metrics {
+    padding: 12px;
+    border-radius: 15px;
+  }
+
+  .metrics-title {
+    font-size: 1.1rem;
+  }
+
+  .metric-value {
+    font-size: 1.5rem;
+  }
+
+  .metric-detail {
+    font-size: 0.8rem;
+  }
+
+  .recommendation {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .rec-emoji {
+    width: 100%;
+    text-align: center;
+  }
+}
